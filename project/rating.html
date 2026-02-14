@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Your Experience</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .rating-form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select, input[type="number"], textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .rating-stars {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #ratingMessage {
+            display: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="rating-form">
+        <h2>Rate Your Experience</h2>
+        <form id="ratingForm" onsubmit="submitRating(event)">
+            <div class="form-group">
+                <label for="waiter">Select Waiter:</label>
+                <select id="waiter" name="waiter" required>
+                    <option value="">Select a waiter</option>
+                    <option value="Innocent Mburu">Innocent Mburu</option>
+                    <option value="Nelson Njoroge">Nelson Njoroge</option>
+                    <option value="Filex Mburu">Filex Mburu</option>
+                    <option value="Kelvin Kagwima">Kelvin Kagwima</option>
+                    <option value="Evans Thuo Edward">Evans Thuo Edward</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="foodItem">What did you eat?</label>
+                <select id="foodItem" name="foodItem" required>
+                    <option value="">Select a food item</option>
+                    <!-- This will be populated from data.js -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Food Rating (1-5 stars):</label>
+                <input type="number" name="foodRating" min="1" max="5" required>
+            </div>
+
+            <div class="form-group">
+                <label>Service Rating (1-5 stars):</label>
+                <input type="number" name="serviceRating" min="1" max="5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="comment">Additional Comments:</label>
+                <textarea id="comment" name="comment" rows="4"></textarea>
+            </div>
+
+            <button type="submit">Submit Rating</button>
+        </form>
+        <div id="ratingMessage"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="rating.js"></script>
+    <script>
+        // Populate food items from data.js
+        window.onload = function() {
+            const foodSelect = document.getElementById('foodItem');
+            menuItems.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.name;
+                option.textContent = item.name;
+                foodSelect.appendChild(option);
+            });
+        };
+    </script>
+</body>
+</html> 

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Urban Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Urban</div>
+            <button class="menu-button" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rating.html">Rate Us</a></li>
+                <li><a href="contact.html">Get in Touch</a></li>
+            </ul>
+            <div class="cart-button" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p>0748695356</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>info@Urban.com</p>
+                </div>
+            </div>
+            <div class="operating-hours">
+                <h3>Operating Hours</h3>
+                <p>Monday - Friday: 8:00 AM - 10:00 PM</p>
+                <p>Saturday - Sunday: 9:00 AM - 11:00 PM</p>
+            </div>
+        </div>
+
+        <div class="branches">
+            <h2>Our Branches</h2>
+            
+            <div class="branch">
+                <div class="branch-name">Kangaru Branch</div>
+                <div class="branch-details">
+                    <p><strong>Location:</strong> Kangaru Shopping Center</p>
+                    <p><strong>Phone:</strong> 0748695356</p>
+                    <p><strong>Manager:</strong> mburu</p>
+                </div>
+            </div>
+
+            <div class="branch">
+                <div class="branch-name">G-Town Branch</div>
+                <div class="branch-details">
+                    <p><strong>Location:</strong> G-Town Mall</p>
+                    <p><strong>Phone:</strong> 0748695356</p>
+                    <p><strong>Manager:</strong> Innocent</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 

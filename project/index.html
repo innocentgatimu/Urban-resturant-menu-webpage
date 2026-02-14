@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Google Sign-In API -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Urban</div>
+            <button class="menu-button" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#accommodation-section">Accommodation</a></li>
+                <li><a href="rating.html">Rate Us</a></li>
+                <li><a href="contact.html">Get in Touch</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="cart-button" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Urban</h1>
+            <p>Where Every Bite Tells a Story of Excellence</p>
+            <div class="hero-buttons">
+                <a href="#menu-section" class="hero-btn">Our Menu</a>
+                <a href="#staff-section" class="hero-btn">Our Team</a>
+                <a href="#accommodation-section" class="hero-btn">Accommodation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodation Section -->
+    <section id="accommodation-section" class="accommodation-section">
+        <h2>Our Rooms</h2>
+        <div class="section-divider">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="accommodation-categories">
+            <!-- Categories will be populated by JavaScript -->
+        </div>
+        <div id="accommodation-grid" class="accommodation-grid">
+            <!-- Accommodation items will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu-section" class="menu-section" style="position: relative; z-index: 1;">
+        <h2>Our Menu</h2>
+        <div class="section-divider">
+            <i class="fas fa-utensils"></i>
+            <i class="fas fa-utensils"></i>
+            <i class="fas fa-utensils"></i>
+        </div>
+        <div id="category-filter" class="category-filter">
+            <!-- Categories will be populated by JavaScript -->
+        </div>
+        <div id="menu-grid" class="menu-grid" style="position: relative; z-index: 1;">
+            <!-- Menu items will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Staff Section -->
+    <section id="staff-section" class="staff-section">
+        <h2>Our Team</h2>
+        <div class="section-divider">
+            <i class="fas fa-users"></i>
+            <i class="fas fa-users"></i>
+            <i class="fas fa-users"></i>
+        </div>
+        <div id="staff-grid" class="staff-grid">
+            <!-- Staff members will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Your Order</h2>
+            <div id="cart-items">
+                <!-- Cart items will be populated by JavaScript -->
+            </div>
+            <div class="cart-total">
+                <div class="total-amount">
+                    <h3>Total Amount: KSH <span id="cart-total">0.00</span></h3>
+                </div>
+                <div class="customer-details">
+                    <h3>Customer Details</h3>
+                    <form id="customer-form">
+                        <div class="form-group">
+                            <label for="customer-name">Full Name:</label>
+                            <input type="text" id="customer-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-phone">Phone Number:</label>
+                            <input type="tel" id="customer-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="location-type">Location Type:</label>
+                            <select id="location-type" required onchange="updateLocationLabel()">
+                                <option value="">Select location type</option>
+                                <option value="table">Table Number</option>
+                                <option value="room">Room Number</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-location" id="location-label">Location Number:</label>
+                            <input type="text" id="customer-location" placeholder="Enter location number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="special-instructions">Special Instructions:</label>
+                            <textarea id="special-instructions"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="waiter-select">Select Waiter:</label>
+                            <select id="waiter-select" required>
+                                <option value="">Select a waiter</option>
+                            </selectep
+                        </div>
+                    </form>
+                </div>
+                <div class="cart-actions">
+                    <button id="confirm-button" class="primary-button" onclick="confirmOrder()">
+                        <i class="fas fa-check"></i> Confirm Order
+                    </button>
+                    <button id="payment-button" class="payment-button" onclick="processPayment()" style="display: none;">
+                        <i class="fas fa-credit-card"></i> Pay Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="booking-modal">
+        <div class="booking-modal-content">
+            <span class="close-modal" onclick="toggleBookingModal()">&times;</span>
+            <h2>Book Your Stay</h2>
+            <form id="booking-form" onsubmit="event.preventDefault(); handleBooking(booking); return false;">
+                <div class="form-group">
+                    <label for="check-in">Check-in Date:</label>
+                    <input type="date" id="check-in" required>
+                </div>
+                <div class="form-group">
+                    <label for="check-out">Check-out Date:</label>
+                    <input type="date" id="check-out" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Number of Guests:</label>
+                    <input type="number" id="guests" min="1" max="4" required>
+                </div>
+                <div id="booking-summary" class="booking-summary"></div>
+                <button type="submit" class="book-now-btn">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/jwt-decode/build/jwt-decode.js"></script>
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="simple-booking.js"></script>
+</body>
+</html> 
